@@ -89,7 +89,7 @@
     <div class="wrap">
       <p class="eyebrow">Souza Code</p>
       <h1>Política de Privacidade do MacroFácil</h1>
-      <p class="meta">Vigência: 2 de dezembro de 2026 &middot; Pacote: br.com.souzacode.macrofacil</p>
+      <p class="meta">Vigência: 3 de dezembro de 2026 &middot; Pacote: br.com.souzacode.macrofacil</p>
     </div>
   </header>
 
@@ -103,6 +103,7 @@
         <li>A Souza Code não opera servidores próprios para este aplicativo.</li>
         <li>As macros e as preferências ficam armazenadas apenas no aparelho.</li>
         <li>O aplicativo não coleta nem envia seus dados para a Souza Code.</li>
+        <li>Se você configurar a ação de requisição HTTP (API/Webhook), o aplicativo envia dados ao servidor que você escolheu, somente quando a macro disparar.</li>
         <li>A compra do Premium é processada pelo Google Play; o Google trata os dados de pagamento.</li>
         <li>Nada é vendido ou compartilhado pela Souza Code com anunciantes ou parceiros de marketing.</li>
       </ul>
@@ -115,16 +116,21 @@
     <p>Tudo o que o MacroFácil guarda permanece no seu aparelho, em um banco de dados local (Room) e, quando necessário, em preferências locais. Isso inclui:</p>
     <ul>
       <li>as macros que você cria (nome, gatilho, ação e configurações associadas);</li>
+      <li>para a ação de requisição HTTP (API/Webhook), a URL, os cabeçalhos, o corpo da mensagem e a chave de API que você digitar, guardados somente no aparelho. A chave de API e os valores sensíveis de cabeçalhos são armazenados de forma criptografada, com o Android Keystore, e ficam fora do backup do Android;</li>
       <li>um retrato recente do estado do aparelho (por exemplo, se o Wi‑Fi estava ligado), usado só para detectar a mudança que dispara o gatilho;</li>
       <li>um cache local do status Premium, para o aplicativo lembrar se a compra já foi reconhecida antes de consultar o Google Play de novo.</li>
     </ul>
     <p>O aplicativo não envia esses conteúdos à Souza Code. Nesta versão não há ferramentas de análise de uso (analytics) nem de relatório automático de falhas.</p>
 
     <h2>3. Permissões e por que o aplicativo as usa</h2>
-    <p>O MacroFácil pede permissões do Android para executar as automações que você configurar. Ele não usa essas permissões para montar um perfil seu nem para enviar informações a terceiros. Abaixo, cada permissão sensível declarada nesta versão, em linguagem simples.</p>
+    <p>O MacroFácil pede permissões do Android para executar as automações que você configurar. Ele não usa essas permissões para montar um perfil seu nem para enviar informações a terceiros, exceto o que você mesmo configurar na ação de requisição HTTP (API/Webhook), descrita abaixo. Abaixo, cada permissão sensível declarada nesta versão, em linguagem simples.</p>
 
     <h3>Internet e estado da rede</h3>
-    <p>O manifesto declara as permissões de internet e de acesso ao estado da rede para que a biblioteca de cobrança do Google Play se comunique com os servidores do Google, na compra e na restauração do Premium. O aplicativo não usa essa conexão para enviar suas macros, sua lista de aplicativos ou outros conteúdos à Souza Code.</p>
+    <p>O manifesto declara as permissões de internet e de acesso ao estado da rede principalmente para que a biblioteca de cobrança do Google Play se comunique com os servidores do Google, na compra e na restauração do Premium, e também para a ação de requisição HTTP (API/Webhook) que você configurar (veja a seção seguinte). O aplicativo não usa essa conexão para enviar suas macros, sua lista de aplicativos ou outros conteúdos à Souza Code.</p>
+
+    <h3>Requisição HTTP (API/Webhook) e Internet</h3>
+    <p>A permissão de internet também é usada para enviar, quando uma macro com a ação “Requisição HTTP (API/Webhook)” disparar, uma requisição HTTP ao endereço configurado por você. A requisição contém o que você escreveu na URL, nos cabeçalhos e no corpo, além dos valores das variáveis que você escolher incluir: nível da bateria, se está carregando, estado do Wi‑Fi, data, hora, descrição do gatilho, nome da macro e fabricante e modelo do aparelho.</p>
+    <p>A Souza Code não recebe essas requisições e não opera os servidores que as recebem. A privacidade dos dados no servidor de destino é responsabilidade de quem o opera. Sem essa ação configurada, nada é enviado.</p>
 
     <h3>Wi‑Fi</h3>
     <p>O aplicativo lê se o Wi‑Fi está ligado ou conectado, para disparar macros com esse gatilho, e pode tentar ligar ou desligar o Wi‑Fi quando uma ação pedir. Em versões recentes do Android, o próprio sistema pode abrir o painel de configurações em vez de alterar o Wi‑Fi em segundo plano. O aplicativo não pede permissão de localização para isso.</p>
@@ -169,10 +175,10 @@
     <p>O plano gratuito permite até cinco macros. O Premium é uma compra única, feita pela Play Billing. O Google processa o pagamento e trata os dados necessários à transação, de acordo com a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>. A Souza Code não recebe os dados do seu cartão ou de outros métodos de pagamento. O aplicativo apenas consulta, por meio da Play, se a compra foi feita e reconhecida.</p>
 
     <h2>5. Backup do aparelho</h2>
-    <p>O aplicativo permite o backup padrão do Android. Se o backup do aparelho estiver ativado na sua conta Google, o sistema poderá copiar os dados locais do MacroFácil (como as macros) para o backup da sua conta, segundo as regras do Google. A Souza Code não acessa esse backup.</p>
+    <p>O aplicativo permite o backup padrão do Android. Se o backup do aparelho estiver ativado na sua conta Google, o sistema poderá copiar os dados locais do MacroFácil (como as macros) para o backup da sua conta, segundo as regras do Google. A chave de API e os valores sensíveis de cabeçalhos da ação de requisição HTTP ficam fora desse backup. A Souza Code não acessa esse backup.</p>
 
     <h2>6. Compartilhamento e venda de dados</h2>
-    <p>Não vendemos, alugamos ou compartilhamos seus dados com anunciantes ou parceiros de marketing. Não há login em redes sociais. Os únicos tratamentos feitos por terceiros, no contexto deste aplicativo, são os do Google (Play Billing e, se você tiver o backup do aparelho ativado, o backup do Android).</p>
+    <p>Não vendemos, alugamos ou compartilhamos seus dados com anunciantes ou parceiros de marketing. Não há login em redes sociais. Além do Google (Play Billing e, se você tiver o backup do aparelho ativado, o backup do Android), a única transferência de dados a terceiros é a que você mesmo configura por meio da ação de requisição HTTP (API/Webhook), enviada ao destino que você escolher. A Souza Code não recebe esses dados.</p>
 
     <h2>7. Seus direitos (LGPD)</h2>
     <p>Nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode solicitar confirmação de tratamento, acesso, correção, eliminação, informação sobre compartilhamentos e revogação de consentimento, quando aplicável. Como os dados do MacroFácil ficam no aparelho, na prática você pode:</p>
@@ -199,7 +205,7 @@
 
   <footer>
     <div class="wrap">
-      <p>&copy; 2026 Souza Code. MacroFácil. Política vigente a partir de 2 de dezembro de 2026.</p>
+      <p>&copy; 2026 Souza Code. MacroFácil. Política vigente a partir de 3 de dezembro de 2026.</p>
     </div>
   </footer>
 </body>
